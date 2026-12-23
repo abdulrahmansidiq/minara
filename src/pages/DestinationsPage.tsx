@@ -96,7 +96,7 @@ export const DestinationsPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-surface">
       {/* Header */}
-      <header className="pt-16 md:pt-24 pb-12 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto text-center">
+      <header className="pt-14 md:pt-20 pb-10 px-margin-mobile sm:px-8 lg:px-margin-desktop max-w-container-max mx-auto text-center">
         <div className="inline-block px-4 py-1.5 rounded-full bg-primary-container/15 text-primary font-label-sm mb-6 uppercase tracking-widest">
           Pesona Nusantara &amp; Asia Tenggara
         </div>
@@ -109,7 +109,7 @@ export const DestinationsPage: React.FC = () => {
       </header>
 
       {/* Filter & Search Bar */}
-      <section className="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto mb-12">
+      <section className="px-margin-mobile sm:px-8 lg:px-margin-desktop max-w-container-max mx-auto mb-12">
         <div className="glass-card rounded-24 md:rounded-full px-6 md:px-8 py-4 flex flex-col lg:flex-row items-center justify-between gap-4 shadow-sm">
           <div className="flex items-center gap-2 overflow-x-auto w-full lg:w-auto pb-1 lg:pb-0">
             {FILTERS.map((cat) => (
@@ -144,7 +144,7 @@ export const DestinationsPage: React.FC = () => {
       </section>
 
       {/* Destinations Content */}
-      <section className="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto pb-24 space-y-16">
+      <section className="px-margin-mobile sm:px-8 lg:px-margin-desktop max-w-container-max mx-auto pb-24 space-y-16">
         {filtered.length === 0 ? (
           <div className="text-center py-20 glass-card rounded-24">
             <span className="material-symbols-outlined text-5xl text-outline mb-3">

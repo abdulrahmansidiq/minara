@@ -47,7 +47,7 @@ export const App: React.FC = () => {
     <BookingProvider>
       <BrowserRouter>
         <ScrollToTop />
-        <div className="min-h-screen flex flex-col bg-background text-on-background">
+        <div className="min-h-screen flex flex-col bg-background text-on-background overflow-x-hidden">
           <Navbar />
           <AnimatedRoutes />
           <Footer />

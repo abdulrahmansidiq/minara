@@ -72,11 +72,11 @@ export const LandingPage: React.FC = () => {
   return (
     <div>
       {/* Hero Section */}
-      <section className="relative pt-12 md:pt-20 pb-28 md:pb-36 overflow-hidden">
+      <section className="relative pt-10 md:pt-16 lg:pt-20 pb-20 md:pb-28 lg:pb-36 overflow-hidden">
         <div className="absolute -top-24 -left-24 w-96 h-96 bg-primary-container/15 rounded-full blur-3xl pointer-events-none animate-float-slow" />
         <div className="absolute top-1/3 -right-24 w-80 h-80 bg-primary/10 rounded-full blur-3xl pointer-events-none animate-float-slow" />
-        <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid md:grid-cols-12 gap-12 items-center">
-          <div className="md:col-span-6 space-y-8 animate-fade-in-up">
+        <div className="max-w-container-max mx-auto px-margin-mobile sm:px-8 lg:px-margin-desktop grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="lg:col-span-6 space-y-6 md:space-y-8 animate-fade-in-up min-w-0">
             <h1 className="font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface leading-tight">
               Perjalanan Anda <span className="text-primary">Dimulai di Sini</span>
             </h1>
@@ -101,19 +101,19 @@ export const LandingPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="md:col-span-6 relative pb-16 md:pb-0 animate-fade-in-up" style={{ animationDelay: '120ms' }}>
+          <div className="lg:col-span-6 relative pb-4 lg:pb-0 animate-fade-in-up min-w-0" style={{ animationDelay: '120ms' }}>
             <div className="rounded-24 overflow-hidden shadow-2xl">
               <img
                 src={HERO_IMAGE}
                 alt="Pesawat jet eksekutif Minara di landasan saat senja"
-                className="w-full h-[380px] md:h-[500px] object-cover"
+                className="w-full h-[280px] sm:h-[380px] lg:h-[500px] object-cover"
               />
             </div>
 
             {/* Glassmorphic Booking Widget */}
             <form
               onSubmit={handleHeroSearch}
-              className="mt-6 md:mt-0 md:absolute md:-bottom-10 md:-left-12 w-full md:w-[460px] glass-card p-6 md:p-8 rounded-24 shadow-2xl z-10"
+              className="mt-6 lg:mt-0 lg:absolute lg:-bottom-10 lg:-left-12 w-full lg:w-[460px] glass-card p-5 sm:p-6 md:p-8 rounded-24 shadow-2xl z-10"
             >
               <div className="grid grid-cols-2 gap-4 mb-5">
                 <button
@@ -165,7 +165,7 @@ export const LandingPage: React.FC = () => {
                     className="w-full h-13 pl-12 pr-4 bg-surface-container-lowest border-none rounded-xl focus:ring-2 focus:ring-primary text-sm"
                   />
                 </div>
-                <div className="grid grid-cols-2 gap-3.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div className="relative">
                     <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-primary">
                       calendar_month
@@ -208,7 +208,7 @@ export const LandingPage: React.FC = () => {
 
       {/* Stats Section */}
       <section className="py-16 md:py-24 bg-surface-container-low">
-        <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div className="max-w-container-max mx-auto px-margin-mobile sm:px-8 lg:px-margin-desktop grid grid-cols-2 md:grid-cols-4 gap-8">
           {[
             { value: '100K+', label: 'Pelanggan' },
             { value: '500+', label: 'Rute Global' },
@@ -227,7 +227,7 @@ export const LandingPage: React.FC = () => {
 
       {/* Popular Destinations Preview */}
       <section className="py-20 md:py-section-gap">
-        <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+        <div className="max-w-container-max mx-auto px-margin-mobile sm:px-8 lg:px-margin-desktop">
           <div className="flex justify-between items-end mb-12">
             <div>
               <h2 className="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-2">
@@ -240,13 +240,13 @@ export const LandingPage: React.FC = () => {
             <button
               type="button"
               onClick={() => navigate('/destinasi')}
-              className="hidden md:flex items-center gap-2 text-primary font-label-md hover:gap-3 transition-all"
+              className="hidden md:flex items-center gap-2 text-primary font-label-md hover:gap-3 transition-all shrink-0"
             >
               Lihat Semua <span className="material-symbols-outlined">arrow_forward</span>
             </button>
           </div>
 
-          <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-gutter">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
             {DESTINATIONS.slice(0, 4).map((city, idx) => (
               <Reveal
                 key={city.id}
@@ -290,7 +290,7 @@ export const LandingPage: React.FC = () => {
 
       {/* Why Choose Minara */}
       <section className="py-20 md:py-section-gap bg-surface">
-        <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+        <div className="max-w-container-max mx-auto px-margin-mobile sm:px-8 lg:px-margin-desktop">
           <div className="text-center max-w-2xl mx-auto mb-16">
             <h2 className="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-4">
               Mengapa Memilih Minara
@@ -300,7 +300,7 @@ export const LandingPage: React.FC = () => {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
             {FEATURES.map((feat, idx) => (
               <Reveal
                 key={feat.title}
@@ -322,8 +322,8 @@ export const LandingPage: React.FC = () => {
 
       {/* Services Section */}
       <section id="layanan" className="py-20 md:py-section-gap overflow-hidden">
-        <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
-          <div className="grid md:grid-cols-2 gap-16 items-center">
+        <div className="max-w-container-max mx-auto px-margin-mobile sm:px-8 lg:px-margin-desktop">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <div className="space-y-8">
               <h2 className="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">
                 Solusi Penerbangan Menyeluruh
@@ -381,7 +381,7 @@ export const LandingPage: React.FC = () => {
 
       {/* How It Works */}
       <section className="py-20 md:py-section-gap bg-inverse-surface text-inverse-on-surface">
-        <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+        <div className="max-w-container-max mx-auto px-margin-mobile sm:px-8 lg:px-margin-desktop">
           <div className="text-center mb-16">
             <h2 className="font-headline-lg text-white mb-4">Cara Kerja</h2>
             <p className="text-surface-variant">Perjalanan eksklusif disederhanakan dalam tiga langkah mudah.</p>
@@ -419,9 +419,9 @@ export const LandingPage: React.FC = () => {
 
       {/* Testimonials */}
       <section className="py-20 md:py-section-gap">
-        <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+        <div className="max-w-container-max mx-auto px-margin-mobile sm:px-8 lg:px-margin-desktop">
           <h2 className="font-headline-lg text-center mb-16">Apa Kata Klien Kami</h2>
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
             {TESTIMONIALS.map((item, idx) => (
               <Reveal
                 key={item.name}
@@ -457,7 +457,7 @@ export const LandingPage: React.FC = () => {
 
       {/* App Download */}
       <section className="py-20 md:py-section-gap bg-primary overflow-hidden">
-        <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid md:grid-cols-2 gap-12 items-center text-white">
+        <div className="max-w-container-max mx-auto px-margin-mobile sm:px-8 lg:px-margin-desktop grid grid-cols-1 lg:grid-cols-2 gap-12 items-center text-white">
           <div className="space-y-8">
             <h2 className="font-display-lg text-display-lg-mobile md:text-headline-lg">
               Penerbangan Eksekutif dalam Genggaman Anda

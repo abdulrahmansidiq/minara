@@ -13,7 +13,7 @@ export const PassengerDetailsPage: React.FC = () => {
   };
 
   return (
-    <main className="relative min-h-[calc(100vh-80px)] py-12 md:py-20 px-margin-mobile md:px-margin-desktop">
+    <main className="relative min-h-[calc(100vh-80px)] py-10 md:py-16 px-margin-mobile sm:px-8 lg:px-margin-desktop">
       <div className="max-w-container-max mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
         {/* Left Side: Summary / Context */}
         <div className="lg:col-span-5 space-y-stack-lg">

@@ -53,7 +53,7 @@ export const PaymentPage: React.FC = () => {
         style={{ backgroundImage: `url('${PAYMENT_BG_IMAGE}')` }}
       />
 
-      <div className="w-full max-w-[1040px] px-margin-mobile md:px-margin-desktop z-10">
+      <div className="w-full max-w-[1040px] px-margin-mobile sm:px-8 lg:px-margin-desktop z-10">
         <BookingStepper currentStep={3} />
 
         <div className="glass-card rounded-[24px] overflow-hidden flex flex-col lg:flex-row shadow-xl">

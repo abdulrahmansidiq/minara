@@ -14,7 +14,7 @@ export const BookJourneyPage: React.FC = () => {
   };
 
   return (
-    <main className="relative min-h-[calc(100vh-80px)] overflow-hidden py-12 px-margin-mobile md:px-margin-desktop">
+    <main className="relative min-h-[calc(100vh-80px)] overflow-hidden py-10 md:py-12 px-margin-mobile sm:px-8 lg:px-margin-desktop">
       <div
         className="absolute top-0 right-0 w-1/2 h-full -z-10 opacity-20 md:opacity-35 pointer-events-none hidden lg:block bg-cover bg-center"
         style={{ backgroundImage: `url('${BOOKING_BG_IMAGE}')` }}

@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 export const Footer: React.FC = () => {
   return (
     <footer className="bg-surface-container-highest mt-auto">
-      <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg">
+      <div className="max-w-container-max mx-auto px-margin-mobile sm:px-8 lg:px-margin-desktop py-stack-lg">
         <div className="flex flex-col md:flex-row justify-between items-start gap-12 mb-12">
           <div className="space-y-4 max-w-sm">
             <div className="font-headline-md text-headline-md font-extrabold text-on-surface">
