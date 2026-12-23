@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { Reveal } from '../components/Reveal';
 import {
   APP_MOCKUP_IMAGE,
-  CHAUFFEUR_IMAGE,
+  AVIATION_SERVICE_IMAGE,
   DESTINATIONS,
   FAQS,
   HERO_IMAGE,
@@ -13,33 +14,33 @@ import { useBooking } from '../context/BookingContext';
 const FEATURES = [
   {
     icon: 'airline_seat_recline_extra',
-    title: 'Kenyamanan Tak Tertandingi',
-    desc: 'Nikmati armada mewah dengan kontrol suhu kabin, interior kulit premium, dan fasilitas lengkap.',
+    title: 'Kenyamanan Kabin Premium',
+    desc: 'Nikmati kabin jet eksekutif dengan kursi kulit ergonomis, Wi-Fi berkecepatan tinggi, dan hidangan pilihan.',
   },
   {
-    icon: 'person_pin',
-    title: 'Pengemudi Profesional',
-    desc: 'Sopir kami terlatih secara khusus, terverifikasi, dan berdedikasi pada keselamatan serta ketepatan waktu Anda.',
+    icon: 'flight_takeoff',
+    title: 'Pilot & Kru Berlisensi',
+    desc: 'Awak kokpit dan pramugari kami tersertifikasi internasional serta berdedikasi pada keselamatan penerbangan.',
   },
   {
     icon: 'payments',
     title: 'Harga Transparan',
-    desc: 'Tanpa biaya tersembunyi. Tarif tetap ditampilkan di awal pemesanan untuk ketenangan pikiran Anda.',
+    desc: 'Tanpa biaya tersembunyi. Tarif charter pesawat ditampilkan jelas sejak awal pemesanan.',
   },
   {
-    icon: 'my_location',
-    title: 'Pelacakan Real-Time',
-    desc: 'Pantau perjalanan Anda secara langsung dan terima notifikasi instan di setiap tahap penjemputan.',
+    icon: 'radar',
+    title: 'Pelacakan Penerbangan Live',
+    desc: 'Pantau status penerbangan, jadwal lepas landas, dan rute udara secara real-time melalui aplikasi.',
   },
   {
     icon: 'touch_app',
     title: 'Pemesanan Instan',
-    desc: 'Pesan armada pilihan Anda dalam hitungan detik melalui situs web atau aplikasi mobile Minara.',
+    desc: 'Pesan pesawat pribadi atau kursi eksekutif dalam hitungan detik langsung dari web atau aplikasi Minara.',
   },
   {
     icon: 'verified_user',
     title: 'Aman & Terenkripsi',
-    desc: 'Enkripsi tingkat enterprise untuk seluruh transaksi dan protokol keselamatan ketat di setiap perjalanan.',
+    desc: 'Standar keselamatan aviasi tertinggi dipadukan dengan enkripsi transaksi tingkat enterprise.',
   },
 ];
 
@@ -72,16 +73,15 @@ export const LandingPage: React.FC = () => {
     <div>
       {/* Hero Section */}
       <section className="relative pt-12 md:pt-20 pb-28 md:pb-36 overflow-hidden">
+        <div className="absolute -top-24 -left-24 w-96 h-96 bg-primary-container/15 rounded-full blur-3xl pointer-events-none animate-float-slow" />
+        <div className="absolute top-1/3 -right-24 w-80 h-80 bg-primary/10 rounded-full blur-3xl pointer-events-none animate-float-slow" />
         <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid md:grid-cols-12 gap-12 items-center">
-          <div className="md:col-span-6 space-y-8">
-            <span className="inline-block px-4 py-1.5 rounded-full bg-primary-container/15 text-primary font-label-sm uppercase tracking-widest">
-              Minara Executive Transport
-            </span>
+          <div className="md:col-span-6 space-y-8 animate-fade-in-up">
             <h1 className="font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface leading-tight">
               Perjalanan Anda <span className="text-primary">Dimulai di Sini</span>
             </h1>
             <p className="font-body-lg text-body-lg text-on-surface-variant max-w-lg">
-              Rasakan puncak kenyamanan transportasi eksekutif. Pemesanan mulus, pengemudi profesional, dan armada kelas dunia yang dirancang khusus untuk ketenangan Anda.
+              Rasakan pengalaman terbang kelas dunia. Pemesanan pesawat instan, akses terminal VIP, dan armada jet eksekutif yang dirancang untuk kenyamanan perjalanan udara Anda.
             </p>
             <div className="flex flex-wrap gap-4">
               <button
@@ -101,11 +101,11 @@ export const LandingPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="md:col-span-6 relative pb-16 md:pb-0">
+          <div className="md:col-span-6 relative pb-16 md:pb-0 animate-fade-in-up" style={{ animationDelay: '120ms' }}>
             <div className="rounded-24 overflow-hidden shadow-2xl">
               <img
                 src={HERO_IMAGE}
-                alt="Sedan listrik eksekutif Minara"
+                alt="Pesawat jet eksekutif Minara di landasan saat senja"
                 className="w-full h-[380px] md:h-[500px] object-cover"
               />
             </div>
@@ -149,7 +149,7 @@ export const LandingPage: React.FC = () => {
                     type="text"
                     value={booking.pickup}
                     onChange={(e) => updateBooking({ pickup: e.target.value })}
-                    placeholder="Lokasi penjemputan?"
+                    placeholder="Bandara keberangkatan?"
                     className="w-full h-13 pl-12 pr-4 bg-surface-container-lowest border-none rounded-xl focus:ring-2 focus:ring-primary text-sm"
                   />
                 </div>
@@ -161,7 +161,7 @@ export const LandingPage: React.FC = () => {
                     type="text"
                     value={booking.dropoff}
                     onChange={(e) => updateBooking({ dropoff: e.target.value })}
-                    placeholder="Tujuan perjalanan?"
+                    placeholder="Bandara tujuan?"
                     className="w-full h-13 pl-12 pr-4 bg-surface-container-lowest border-none rounded-xl focus:ring-2 focus:ring-primary text-sm"
                   />
                 </div>
@@ -214,13 +214,13 @@ export const LandingPage: React.FC = () => {
             { value: '500+', label: 'Rute Global' },
             { value: '98%', label: 'Kepuasan' },
             { value: '24/7', label: 'Dukungan' },
-          ].map((stat) => (
-            <div key={stat.label} className="text-center space-y-2">
+          ].map((stat, idx) => (
+            <Reveal key={stat.label} delayMs={idx * 90} className="text-center space-y-2">
               <div className="font-display-lg text-headline-lg text-primary">{stat.value}</div>
               <div className="font-label-md text-on-surface-variant uppercase tracking-widest text-xs md:text-sm">
                 {stat.label}
               </div>
-            </div>
+            </Reveal>
           ))}
         </div>
       </section>
@@ -247,10 +247,11 @@ export const LandingPage: React.FC = () => {
           </div>
 
           <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-gutter">
-            {DESTINATIONS.slice(0, 4).map((city) => (
-              <div
+            {DESTINATIONS.slice(0, 4).map((city, idx) => (
+              <Reveal
                 key={city.id}
-                className="group relative rounded-24 overflow-hidden shadow-md hover:shadow-xl transition-all"
+                delayMs={idx * 100}
+                className="group relative rounded-24 overflow-hidden shadow-md hover:shadow-xl transition-all hover:-translate-y-1.5"
               >
                 <div className="aspect-[3/4] relative overflow-hidden">
                   <img
@@ -271,7 +272,7 @@ export const LandingPage: React.FC = () => {
                     </button>
                   </div>
                 </div>
-              </div>
+              </Reveal>
             ))}
           </div>
 
@@ -295,15 +296,16 @@ export const LandingPage: React.FC = () => {
               Mengapa Memilih Minara
             </h2>
             <p className="font-body-md text-on-surface-variant">
-              Kami mendefinisikan ulang standar transportasi premium di setiap kilometer perjalanan Anda.
+              Kami mendefinisikan ulang standar penerbangan eksekutif di setiap mil udara Anda.
             </p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
-            {FEATURES.map((feat) => (
-              <div
+            {FEATURES.map((feat, idx) => (
+              <Reveal
                 key={feat.title}
-                className="bg-surface-container p-8 rounded-24 hover:bg-primary-container group transition-colors"
+                delayMs={idx * 80}
+                className="bg-surface-container p-8 rounded-24 hover:bg-primary-container group transition-all duration-300 hover:-translate-y-1"
               >
                 <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-6 group-hover:bg-white/20 group-hover:text-white transition-colors">
                   <span className="material-symbols-outlined">{feat.icon}</span>
@@ -312,7 +314,7 @@ export const LandingPage: React.FC = () => {
                   {feat.title}
                 </h3>
                 <p className="text-on-surface-variant group-hover:text-white/90">{feat.desc}</p>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -324,7 +326,7 @@ export const LandingPage: React.FC = () => {
           <div className="grid md:grid-cols-2 gap-16 items-center">
             <div className="space-y-8">
               <h2 className="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">
-                Solusi Perjalanan Menyeluruh
+                Solusi Penerbangan Menyeluruh
               </h2>
               <div className="space-y-6">
                 <div className="flex gap-4">
@@ -332,21 +334,21 @@ export const LandingPage: React.FC = () => {
                     <span className="material-symbols-outlined">flight_takeoff</span>
                   </div>
                   <div>
-                    <h4 className="font-label-md text-on-surface">Antar-Jemput Bandara</h4>
+                    <h4 className="font-label-md text-on-surface">Charter Jet Privat</h4>
                     <p className="text-on-surface-variant">
-                      Penjemputan tepat waktu di bandara internasional utama lengkap dengan bantuan bagasi.
+                      Terbang sesuai jadwal Anda sendiri ke ratusan bandara internasional dan regional tanpa antre.
                     </p>
                   </div>
                 </div>
 
                 <div className="flex gap-4">
                   <div className="flex-shrink-0 w-12 h-12 rounded-full bg-primary/10 text-primary flex items-center justify-center">
-                    <span className="material-symbols-outlined">location_city</span>
+                    <span className="material-symbols-outlined">airline_seat_individual_suite</span>
                   </div>
                   <div>
-                    <h4 className="font-label-md text-on-surface">Tur Kota Privat</h4>
+                    <h4 className="font-label-md text-on-surface">Akses Lounge &amp; Terminal VIP</h4>
                     <p className="text-on-surface-variant">
-                      Rute wisata fleksibel bersama pengemudi lokal berpengalaman yang menguasai sudut terbaik kota.
+                      Proses check-in ekspres dan ruang tunggu pribadi yang tenang sebelum pesawat Anda lepas landas.
                     </p>
                   </div>
                 </div>
@@ -356,9 +358,9 @@ export const LandingPage: React.FC = () => {
                     <span className="material-symbols-outlined">work</span>
                   </div>
                   <div>
-                    <h4 className="font-label-md text-on-surface">Charter Korporat</h4>
+                    <h4 className="font-label-md text-on-surface">Penerbangan Korporat</h4>
                     <p className="text-on-surface-variant">
-                      Layanan antar-jemput bulanan maupun acara khusus bagi tim eksekutif dan tamu VIP Anda.
+                      Solusi perjalanan udara terjadwal maupun mendadak bagi jajaran direksi, delegasi, dan tamu VIP Anda.
                     </p>
                   </div>
                 </div>
@@ -367,8 +369,8 @@ export const LandingPage: React.FC = () => {
 
             <div className="relative">
               <img
-                src={CHAUFFEUR_IMAGE}
-                alt="Pengemudi eksekutif Minara"
+                src={AVIATION_SERVICE_IMAGE}
+                alt="Kabin pesawat jet eksekutif Minara"
                 className="rounded-24 shadow-2xl w-full h-[420px] md:h-[580px] object-cover"
               />
               <div className="absolute -top-10 -right-10 w-48 h-48 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
@@ -389,27 +391,27 @@ export const LandingPage: React.FC = () => {
             {[
               {
                 step: '1',
-                title: 'Cari & Pesan',
-                desc: 'Pilih destinasi, tanggal, serta kelas armada melalui antarmuka yang intuitif.',
+                title: 'Pilih Rute & Pesawat',
+                desc: 'Tentukan bandara asal, tujuan, tanggal terbang, serta kelas jet melalui antarmuka yang intuitif.',
               },
               {
                 step: '2',
-                title: 'Temui Pengemudi',
-                desc: 'Terima detail pengemudi dan pantau kedatangannya secara real-time.',
+                title: 'Boarding di Terminal VIP',
+                desc: 'Terima e-boarding pass dan nikmati akses jalur cepat langsung menuju pesawat Anda.',
               },
               {
                 step: '3',
-                title: 'Nikmati Perjalanan',
-                desc: 'Bersantai di kabin premium kami dan tiba di tujuan dengan aman serta bergaya.',
+                title: 'Nikmati Penerbangan',
+                desc: 'Bersantai di kabin jet premium kami dan tiba di tujuan dengan aman, cepat, serta nyaman.',
               },
-            ].map((item) => (
-              <div key={item.step} className="text-center space-y-6 relative z-10">
-                <div className="w-24 h-24 rounded-full bg-primary border-8 border-white/10 mx-auto flex items-center justify-center text-3xl font-bold text-white">
+            ].map((item, idx) => (
+              <Reveal key={item.step} delayMs={idx * 120} className="text-center space-y-6 relative z-10">
+                <div className="w-24 h-24 rounded-full bg-primary border-8 border-white/10 mx-auto flex items-center justify-center text-3xl font-bold text-white shadow-lg">
                   {item.step}
                 </div>
                 <h3 className="font-headline-md text-white">{item.title}</h3>
                 <p className="text-surface-variant">{item.desc}</p>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -420,15 +422,16 @@ export const LandingPage: React.FC = () => {
         <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
           <h2 className="font-headline-lg text-center mb-16">Apa Kata Klien Kami</h2>
           <div className="grid md:grid-cols-3 gap-8">
-            {TESTIMONIALS.map((item) => (
-              <div
+            {TESTIMONIALS.map((item, idx) => (
+              <Reveal
                 key={item.name}
-                className="bg-white p-8 rounded-24 shadow-sm border border-outline-variant/30 flex flex-col justify-between"
+                delayMs={idx * 100}
+                className="bg-white p-8 rounded-24 shadow-sm border border-outline-variant/30 flex flex-col justify-between hover:shadow-md transition-shadow"
               >
                 <div>
                   <div className="flex text-primary mb-4">
-                    {[...Array(5)].map((_, idx) => (
-                      <span key={idx} className="material-symbols-outlined material-symbols-filled">
+                    {[...Array(5)].map((_, idxStar) => (
+                      <span key={idxStar} className="material-symbols-outlined material-symbols-filled">
                         star
                       </span>
                     ))}
@@ -446,7 +449,7 @@ export const LandingPage: React.FC = () => {
                     <div className="text-label-sm text-on-surface-variant">{item.role}</div>
                   </div>
                 </div>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -457,18 +460,24 @@ export const LandingPage: React.FC = () => {
         <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid md:grid-cols-2 gap-12 items-center text-white">
           <div className="space-y-8">
             <h2 className="font-display-lg text-display-lg-mobile md:text-headline-lg">
-              Sopir Pribadi dalam Genggaman Anda
+              Penerbangan Eksekutif dalam Genggaman Anda
             </h2>
             <p className="font-body-lg text-white/85">
-              Unduh aplikasi Minara untuk pemesanan satu sentuhan, pelacakan pengemudi secara langsung, dan penawaran eksklusif khusus pengguna aplikasi.
+              Unduh aplikasi Minara untuk pemesanan charter satu sentuhan, pelacakan penerbangan langsung, dan penawaran rute eksklusif.
             </p>
             <div className="flex flex-wrap gap-4">
               <button
                 type="button"
                 onClick={() => navigate('/pesan')}
-                className="flex items-center gap-3 bg-black text-white px-6 py-3.5 rounded-xl hover:scale-105 transition-transform"
+                className="flex items-center gap-3 bg-black text-white px-6 py-3.5 rounded-xl hover:scale-105 transition-transform shadow-lg"
               >
-                <span className="material-symbols-outlined">phone_iphone</span>
+                <svg
+                  className="w-7 h-7 fill-current shrink-0"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.72-1.3z" />
+                </svg>
                 <div className="text-left">
                   <div className="text-[10px] uppercase opacity-75">Unduh di</div>
                   <div className="text-base font-bold leading-none">App Store</div>
@@ -477,9 +486,30 @@ export const LandingPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => navigate('/pesan')}
-                className="flex items-center gap-3 bg-black text-white px-6 py-3.5 rounded-xl hover:scale-105 transition-transform"
+                className="flex items-center gap-3 bg-black text-white px-6 py-3.5 rounded-xl hover:scale-105 transition-transform shadow-lg"
               >
-                <span className="material-symbols-outlined">android</span>
+                <svg
+                  className="w-7 h-7 shrink-0"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    fill="#4285F4"
+                    d="M3.61 1.814L13.793 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.34V3.154c0-.517.226-.994.61-1.34z"
+                  />
+                  <path
+                    fill="#34A853"
+                    d="M17.212 8.581L13.793 12l3.419 3.419 3.861-2.206c.964-.551.964-1.875 0-2.426l-3.861-2.206z"
+                  />
+                  <path
+                    fill="#FBBC05"
+                    d="M17.212 15.419L13.793 12 3.61 22.186c.385.349.946.428 1.54.088l12.062-6.855z"
+                  />
+                  <path
+                    fill="#EA4335"
+                    d="M3.61 1.814l10.183 10.186 3.419-3.419L5.15 1.726c-.594-.34-1.155-.261-1.54.088z"
+                  />
+                </svg>
                 <div className="text-left">
                   <div className="text-[10px] uppercase opacity-75">Tersedia di</div>
                   <div className="text-base font-bold leading-none">Google Play</div>
@@ -491,7 +521,7 @@ export const LandingPage: React.FC = () => {
             <img
               src={APP_MOCKUP_IMAGE}
               alt="Tampilan aplikasi mobile Minara"
-              className="mx-auto w-[280px] md:w-[320px] rounded-24 shadow-2xl"
+              className="mx-auto w-[280px] md:w-[320px] rounded-24 shadow-2xl animate-float-slow"
             />
           </div>
         </div>
@@ -518,18 +548,24 @@ export const LandingPage: React.FC = () => {
                   >
                     <span className="font-label-md text-on-surface pr-4">{faq.q}</span>
                     <span
-                      className={`material-symbols-outlined text-primary transition-transform ${
+                      className={`material-symbols-outlined text-primary transition-transform duration-300 ${
                         isOpen ? 'rotate-180' : ''
                       }`}
                     >
                       expand_more
                     </span>
                   </button>
-                  {isOpen && (
-                    <div className="p-6 pt-2 text-on-surface-variant bg-surface-container/30">
-                      {faq.a}
+                  <div
+                    className={`grid transition-all duration-300 ease-out ${
+                      isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <div className="p-6 pt-2 text-on-surface-variant bg-surface-container/30">
+                        {faq.a}
+                      </div>
                     </div>
-                  )}
+                  </div>
                 </div>
               );
             })}

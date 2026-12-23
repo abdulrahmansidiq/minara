@@ -26,6 +26,22 @@ const ScrollToTop: React.FC = () => {
   return null;
 };
 
+const AnimatedRoutes: React.FC = () => {
+  const { pathname } = useLocation();
+  return (
+    <div key={pathname} className="flex-1 animate-page-enter">
+      <Routes>
+        <Route path="/" element={<LandingPage />} />
+        <Route path="/destinasi" element={<DestinationsPage />} />
+        <Route path="/pesan" element={<BookJourneyPage />} />
+        <Route path="/penumpang" element={<PassengerDetailsPage />} />
+        <Route path="/pembayaran" element={<PaymentPage />} />
+        <Route path="*" element={<LandingPage />} />
+      </Routes>
+    </div>
+  );
+};
+
 export const App: React.FC = () => {
   return (
     <BookingProvider>
@@ -33,16 +49,7 @@ export const App: React.FC = () => {
         <ScrollToTop />
         <div className="min-h-screen flex flex-col bg-background text-on-background">
           <Navbar />
-          <div className="flex-1">
-            <Routes>
-              <Route path="/" element={<LandingPage />} />
-              <Route path="/destinasi" element={<DestinationsPage />} />
-              <Route path="/pesan" element={<BookJourneyPage />} />
-              <Route path="/penumpang" element={<PassengerDetailsPage />} />
-              <Route path="/pembayaran" element={<PaymentPage />} />
-              <Route path="*" element={<LandingPage />} />
-            </Routes>
-          </div>
+          <AnimatedRoutes />
           <Footer />
         </div>
       </BrowserRouter>

@@ -32,7 +32,7 @@ interface BookingContextValue {
 const DEFAULT_BOOKING: BookingState = {
   tripType: 'one-way',
   pickup: 'Bandara Internasional Soekarno-Hatta (CGK)',
-  dropoff: 'Kawasan SCBD, Jakarta Selatan',
+  dropoff: 'Bandara Internasional Ngurah Rai, Bali (DPS)',
   date: '2026-12-28',
   time: '10:30',
   passengers: 2,

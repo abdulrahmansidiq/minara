@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
+import logoImg from '../assets/logo.png';
 
 export const Navbar: React.FC = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -17,12 +18,16 @@ export const Navbar: React.FC = () => {
       <nav className="max-w-container-max mx-auto flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4">
         <Link
           to="/"
-          className="font-headline-md text-headline-md font-extrabold tracking-tight text-on-surface flex items-center gap-2"
+          className="flex items-center gap-2.5 group"
         >
-          <span className="w-8 h-8 rounded-lg bg-primary text-white flex items-center justify-center text-sm font-extrabold">
-            M
+          <img
+            src={logoImg}
+            alt="Logo Minara"
+            className="w-8 h-8 object-contain transition-transform duration-300 group-hover:scale-105"
+          />
+          <span className="font-['Exo_2',sans-serif] italic font-extrabold text-[24px] leading-none tracking-[0.08em] bg-gradient-to-r from-[#006b55] to-[#18c29c] bg-clip-text text-transparent">
+            MINARA
           </span>
-          MINARA
         </Link>
 
         <div className="hidden md:flex items-center gap-8">

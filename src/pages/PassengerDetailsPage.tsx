@@ -36,18 +36,18 @@ export const PassengerDetailsPage: React.FC = () => {
                 <span className="material-symbols-outlined text-primary">location_on</span>
                 <div>
                   <p className="font-label-md text-on-surface">{booking.pickup}</p>
-                  <p className="text-xs text-on-surface-variant">Lokasi Penjemputan</p>
+                  <p className="text-xs text-on-surface-variant">Bandara Keberangkatan</p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
-                <span className="material-symbols-outlined text-primary">near_me</span>
+                <span className="material-symbols-outlined text-primary">flight_land</span>
                 <div>
                   <p className="font-label-md text-on-surface">{booking.dropoff}</p>
-                  <p className="text-xs text-on-surface-variant">Tujuan Perjalanan</p>
+                  <p className="text-xs text-on-surface-variant">Bandara Tujuan</p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
-                <span className="material-symbols-outlined text-primary">directions_car</span>
+                <span className="material-symbols-outlined text-primary">flight</span>
                 <div>
                   <p className="font-label-md text-on-surface">{selectedVehicle.modelName}</p>
                   <p className="text-xs text-on-surface-variant">
@@ -61,7 +61,7 @@ export const PassengerDetailsPage: React.FC = () => {
                   <p className="font-label-md text-on-surface">
                     {booking.date} • {booking.time}
                   </p>
-                  <p className="text-xs text-on-surface-variant">Jadwal Penjemputan</p>
+                  <p className="text-xs text-on-surface-variant">Jadwal Keberangkatan</p>
                 </div>
               </div>
               <div className="pt-3 border-t border-outline-variant/40 flex justify-between items-center">
@@ -191,9 +191,9 @@ export const PassengerDetailsPage: React.FC = () => {
                       className="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary"
                     />
                     <div className="flex flex-col">
-                      <span className="font-label-md text-on-surface">Layanan Meet &amp; Greet</span>
+                      <span className="font-label-md text-on-surface">Akses VIP Lounge &amp; Fast Track</span>
                       <span className="text-xs text-on-surface-variant">
-                        Pengemudi menyambut dengan papan nama di pintu kedatangan (+Rp 232 rb)
+                        Pendampingan khusus &amp; ruang tunggu eksekutif sebelum boarding (+Rp 232 rb)
                       </span>
                     </div>
                   </label>
@@ -208,7 +208,7 @@ export const PassengerDetailsPage: React.FC = () => {
                     rows={2}
                     value={booking.notes}
                     onChange={(e) => updateBooking({ notes: e.target.value })}
-                    placeholder="Nomor penerbangan, preferensi air mineral, dll..."
+                    placeholder="Preferensi hidangan kabin, nomor paspor, dll..."
                     className="w-full p-4 bg-surface-container-lowest border-outline-variant rounded-xl focus:border-primary focus:ring-2 focus:ring-primary/15"
                   />
                 </div>

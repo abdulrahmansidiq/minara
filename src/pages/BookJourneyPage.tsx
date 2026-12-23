@@ -28,10 +28,10 @@ export const BookJourneyPage: React.FC = () => {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="space-y-1">
                 <h1 className="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">
-                  Detail Perjalanan
+                  Detail Penerbangan
                 </h1>
                 <p className="font-body-md text-on-surface-variant">
-                  Tentukan rute, jadwal, dan kelas armada pilihan Anda.
+                  Tentukan bandara rute, jadwal terbang, dan kelas pesawat pilihan Anda.
                 </p>
               </div>
 
@@ -65,11 +65,11 @@ export const BookJourneyPage: React.FC = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter">
               <div className="space-y-2">
                 <label className="font-label-md text-on-surface" htmlFor="pickup">
-                  Lokasi Penjemputan
+                  Bandara Keberangkatan
                 </label>
                 <div className="relative group">
                   <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary">
-                    location_on
+                    flight_takeoff
                   </span>
                   <input
                     id="pickup"
@@ -77,7 +77,7 @@ export const BookJourneyPage: React.FC = () => {
                     required
                     value={booking.pickup}
                     onChange={(e) => updateBooking({ pickup: e.target.value })}
-                    placeholder="Masukkan alamat penjemputan"
+                    placeholder="Masukkan bandara asal"
                     className="w-full h-14 pl-12 pr-4 bg-surface-container-low border border-outline-variant/40 rounded-xl font-body-md focus:border-primary focus:ring-2 focus:ring-primary/15"
                   />
                 </div>
@@ -85,11 +85,11 @@ export const BookJourneyPage: React.FC = () => {
 
               <div className="space-y-2">
                 <label className="font-label-md text-on-surface" htmlFor="dropoff">
-                  Lokasi Tujuan
+                  Bandara Tujuan
                 </label>
                 <div className="relative group">
                   <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary">
-                    near_me
+                    flight_land
                   </span>
                   <input
                     id="dropoff"
@@ -97,7 +97,7 @@ export const BookJourneyPage: React.FC = () => {
                     required
                     value={booking.dropoff}
                     onChange={(e) => updateBooking({ dropoff: e.target.value })}
-                    placeholder="Masukkan alamat tujuan"
+                    placeholder="Masukkan bandara tujuan"
                     className="w-full h-14 pl-12 pr-4 bg-surface-container-low border border-outline-variant/40 rounded-xl font-body-md focus:border-primary focus:ring-2 focus:ring-primary/15"
                   />
                 </div>
@@ -121,7 +121,7 @@ export const BookJourneyPage: React.FC = () => {
               </div>
               <div className="space-y-2">
                 <label className="font-label-md text-on-surface" htmlFor="time">
-                  Waktu Jemput
+                  Waktu Terbang
                 </label>
                 <input
                   id="time"
@@ -152,7 +152,7 @@ export const BookJourneyPage: React.FC = () => {
 
             {/* Vehicle Selection */}
             <div className="space-y-4">
-              <label className="font-label-md text-on-surface block">Pilih Kelas Armada</label>
+              <label className="font-label-md text-on-surface block">Pilih Kelas Pesawat</label>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 {VEHICLE_CLASSES.map((vehicle) => {
                   const isSelected = booking.vehicleId === vehicle.id;

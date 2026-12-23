@@ -73,7 +73,7 @@ export const PaymentPage: React.FC = () => {
                 </div>
                 <div>
                   <p className="text-label-sm text-primary uppercase tracking-widest">
-                    Armada Terpilih
+                    Pesawat Terpilih
                   </p>
                   <p className="font-headline-md text-[18px] text-on-surface leading-tight">
                     {selectedVehicle.modelName}
@@ -306,14 +306,14 @@ export const PaymentPage: React.FC = () => {
       {/* Confirmation Modal */}
       {confirmedCode && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-[24px] max-w-md w-full p-8 text-center space-y-5 shadow-2xl">
+          <div className="bg-white rounded-[24px] max-w-md w-full p-8 text-center space-y-5 shadow-2xl animate-modal-pop">
             <div className="w-16 h-16 rounded-full bg-primary/15 text-primary mx-auto flex items-center justify-center">
               <span className="material-symbols-outlined text-4xl">check_circle</span>
             </div>
             <h2 className="font-headline-lg text-on-surface">Pemesanan Berhasil!</h2>
             <p className="text-on-surface-variant text-sm">
-              Terima kasih, <span className="font-semibold text-on-surface">{booking.fullName || 'Pelanggan Minara'}</span>. Armada{' '}
-              <span className="font-semibold text-on-surface">{selectedVehicle.modelName}</span> telah dijadwalkan untuk perjalanan Anda.
+              Terima kasih, <span className="font-semibold text-on-surface">{booking.fullName || 'Pelanggan Minara'}</span>. Penerbangan dengan{' '}
+              <span className="font-semibold text-on-surface">{selectedVehicle.modelName}</span> telah dijadwalkan untuk perjalanan udara Anda.
             </p>
             <div className="bg-surface-container-low rounded-xl p-4">
               <div className="text-xs text-on-surface-variant uppercase tracking-widest mb-1">
