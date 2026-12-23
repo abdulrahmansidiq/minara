@@ -1,4 +1,4 @@
-# Minara — Penerbangan Eksekutif & Charter Pesawat
+# Minara - Penerbangan Eksekutif & Charter Pesawat
 
 Website pemesanan penerbangan eksekutif dan charter jet privat dengan fokus destinasi wisata **Indonesia** serta rute pilihan **Asia Tenggara**. Dibangun menggunakan sistem desain **Lumina Motion** dengan tampilan *Clean SaaS Minimalism* dan *Glassmorphism*.
 
